@@ -36,20 +36,65 @@ namespace ToDoList13.Controllers
             }
             _context.Tasks.Add(task);
             _context.SaveChanges();
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var task = _context.Tasks.FirstOrDefault(t => t.Id == id);
+            if (task == null)
+            {
+                return NotFound();
+            }
+            return View(task);
         }
 
-        public IActionResult GetName()
-        {
-            return View();
-        }
         [HttpPost]
-        public IActionResult GetName(string Name)
+        public IActionResult Edit(TODO task, IFormFile file11)
         {
-            Models.User u = new Models.User() { Name = Name };
-            _context.Users.Add(u);
+            var existingTask = _context.Tasks.FirstOrDefault(t => t.Id == task.Id);
+            if (existingTask == null)
+            {
+                return NotFound();
+            }
+
+            if (file11 != null)
+            {
+                var FileName = Guid.NewGuid().ToString() + "-" + file11.FileName;
+                var Filepath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot\\assets", FileName);
+                using (var stream = System.IO.File.Create(Filepath))
+                {
+                    file11.CopyTo(stream);
+                }
+                existingTask.File = FileName;
+            }
+
+            existingTask.Title = task.Title;
+            existingTask.Description = task.Description;
+            existingTask.DeadLine = task.DeadLine;
+
             _context.SaveChanges();
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
+       
+        public IActionResult Delete(int id, IFormFile file)
+        {
+            var task = _context.Tasks.FirstOrDefault(b => b.Id == id);
+            if (task == null)
+            {
+                return NotFound();
+            }
+            var OldPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "assets", task.File);
+
+            if (System.IO.File.Exists(OldPath))
+            {
+                System.IO.File.Delete(OldPath);
+            }
+            _context.Tasks.Remove(task);
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+
+
     }
 }

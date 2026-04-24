@@ -5,7 +5,7 @@
     <p>Here is your to-do list:</p>2
     <a href="TODO/create" class="btn btn-primary mt-3">Create </a>  *@
 
-
+    <a href="/TODO/Create" class="btn btn-primary mt-3">Create </a>
     <table class="table mt-3">
         <thead>
             <tr>
@@ -23,12 +23,40 @@
                     <td>@item.Title</td>
                     <td>@item.Description</td>
                     <td>@item.DeadLine</td>
-                    <td>@item.File</td>
+                    <td><img src="~/assets/@item.File" alt="File" width="100" /></td>
                     <td>
-                        <a asp-action="Edit" href="/Task/Edit/@item.Id">Edit</a>
-                        <a asp-action="Delete" href="/Task/Delete/@item.Id">Delete </a>
+                        <a class="btn btn-dark" href="/TODO/Edit/@item.Id">Edit</a>
+                        <a class="btn btn-danger btn-delete"
+                               data-url="/TODO/Delete/@item.Id">
+                            Delete
+                        </a>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
+
+
+    <script>
+            document.querySelectorAll(".btn-delete").forEach(button => {
+                button.addEventListener("click", function(e) {
+                    e.preventDefault();
+
+                    let url = this.getAttribute("data-url");
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You won't be able to revert this!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes, delete it!'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = url;
+                        }
+                    });
+                });
+            });
+    </script>

@@ -1,0 +1,38 @@
+﻿@model TODO
+<div class="container "></div>
+<h1>Edit Item</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="title" class="form-label">Title:</label> <br />
+        <input type="text" name="title" id="title" placeholder="Enter title" class="form-control" value="@Model.Title" /> <br />
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">Description:</label> <br />
+        <input type="text" name="description" id="description" placeholder="Enter description" class="form-control" value="@Model.Description" /> <br />
+    </div>
+
+    <div class="mb-3">
+        <label for="deadline" class="form-label">Deadline:</label> <br />
+        <input type="date" name="deadline" id="deadline" class="form-control" value="@Model.DeadLine.ToString("yyyy-MM-dd")" /> <br />
+    </div>
+
+    <div class="mb-3">
+        <label for="Img" class="form-label">Img</label>
+        <input type="file" name="file11" class="form-control" accept="image/*" onchange="previewImage(event)">
+        <span class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+        <img id="preview"
+             src="~/assets/@Model.File"
+             alt="Current Image"
+             style="max-width: 200px; border:1px solid #ccc; padding:5px; border-radius:10px;" />
+    </div>
+
+
+    <input type="submit" value="Create" class="btn btn-primary mt-3" />
+
+</form>
